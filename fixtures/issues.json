@@ -1,0 +1,131 @@
+[
+  {
+    "date": "2026-01-14",
+    "brief": [
+      {
+        "source": "other",
+        "publisher": "Example Research",
+        "type": "Read",
+        "title": "Sample: What a good evaluation set looks like",
+        "detail": "Made-up story. Fifty hard cases beat a thousand easy ones in this sample comparison.",
+        "url": "https://example.com/eval-set",
+        "meta": "Jan 13",
+        "topics": [
+          "evals"
+        ]
+      }
+    ],
+    "weekly_trends": [],
+    "written_by": {},
+    "unreachable": []
+  },
+  {
+    "date": "2026-01-15",
+    "brief": [
+      {
+        "source": "other",
+        "publisher": "Example Tools",
+        "type": "News",
+        "title": "Sample: Harness 2.0 adds resumable agent runs",
+        "detail": "Made-up story. A stopped run continues from its last checkpoint, and the sample test suite finished 38% sooner.",
+        "url": "https://example.com/harness-2",
+        "meta": "Jan 15",
+        "topics": [
+          "agents",
+          "coding"
+        ]
+      },
+      {
+        "source": "other",
+        "publisher": "Example Research",
+        "type": "Read",
+        "title": "Sample: Hidden tests caught shortcuts that visible tests missed",
+        "detail": "Made-up story. In 120 sample migrations, 14 passed every visible check and still failed the hidden ones.",
+        "url": "https://example.com/hidden-tests",
+        "meta": "Jan 14",
+        "topics": [
+          "evals",
+          "coding"
+        ]
+      },
+      {
+        "source": "other",
+        "publisher": "Example Talks",
+        "type": "Watch",
+        "title": "Sample: A code review agent that knows the business rules",
+        "detail": "Made-up story. A short walkthrough of giving a reviewer the product rules that tests do not cover.",
+        "url": "https://example.com/review-video",
+        "meta": "Jan 14",
+        "topics": [
+          "coding"
+        ]
+      },
+      {
+        "source": "other",
+        "publisher": "Example Cloud",
+        "type": "News",
+        "title": "Sample: Model prices fall by half for cached input",
+        "detail": "Made-up story. The change applies to general availability models only; previews keep the old price.",
+        "url": "https://example.com/pricing",
+        "meta": "Jan 13",
+        "topics": [
+          "research",
+          "leadership"
+        ]
+      },
+      {
+        "source": "other",
+        "publisher": "Example Accounting",
+        "type": "Read",
+        "title": "Sample: Matching receipts to ledgers with a small model",
+        "detail": "Made-up story. A small tuned model matched 96% of sample receipts; handwritten ones stayed below 80%.",
+        "url": "https://example.com/receipts",
+        "meta": "Seen Jan 15",
+        "topics": [
+          "tax",
+          "evals"
+        ]
+      }
+    ],
+    "weekly_trends": [
+      {
+        "title": "Passing visible tests is no longer enough",
+        "detail": "Made-up trend. Two sample studies found agents that satisfied the checks and still left problems behind. Both are small.",
+        "watch": "The share of agent changes that fail hidden tests.",
+        "evidence": [
+          {
+            "label": "Example Research · Jan 14",
+            "url": "https://example.com/hidden-tests"
+          },
+          {
+            "label": "Example Talks · Jan 14",
+            "url": "https://example.com/review-video"
+          }
+        ]
+      },
+      {
+        "title": "Long agent runs are becoming recoverable",
+        "detail": "Made-up trend. Tools are adding checkpoints while cheaper cached input lowers the cost of continuing.",
+        "watch": "Whether resumed runs match the quality of uninterrupted ones.",
+        "evidence": [
+          {
+            "label": "Example Tools · Jan 15",
+            "url": "https://example.com/harness-2"
+          },
+          {
+            "label": "Example Cloud · Jan 13",
+            "url": "https://example.com/pricing"
+          }
+        ]
+      }
+    ],
+    "written_by": {
+      "rank": "claude/sample-model",
+      "write": "chatgpt/sample-model",
+      "trends": "claude/sample-model"
+    },
+    "unreachable": [
+      "meta-ai"
+    ]
+  }
+]

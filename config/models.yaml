@@ -1,0 +1,28 @@
+# Which model does each step. This is the only file you need to edit to switch.
+#
+# Each step has a list. The first entry is used; if it fails (usage limit hit,
+# signed out, bad answer twice), the next entry is tried automatically.
+#
+#   engine: claude    your Claude subscription, through the `claude` command
+#   engine: chatgpt   your ChatGPT subscription, through the `codex` command
+#   model:            any model that your plan offers in that command
+#   effort:           optional; how hard it thinks (low, medium, high)
+#
+# To try one engine for a single run without editing this file:
+#   uv run daily-signal run --engine chatgpt
+
+steps:
+  # Scores every candidate story from 0 to 10. Most text to read, simple judgment.
+  rank:
+    - {engine: claude, model: sonnet, effort: medium}
+    - {engine: chatgpt, model: gpt-6.2-sol, effort: medium}
+
+  # Writes the title and the one sentence for each chosen story. Little text, wording matters.
+  write:
+    - {engine: claude, model: opus, effort: medium}
+    - {engine: chatgpt, model: gpt-6.2-sol, effort: medium}
+
+  # Connects the week's stories into trends. Hardest reasoning of the three.
+  trends:
+    - {engine: claude, model: opus, effort: high}
+    - {engine: chatgpt, model: gpt-6.2-sol, effort: high}

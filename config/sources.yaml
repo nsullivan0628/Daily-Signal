@@ -33,7 +33,7 @@ sources:
     name: Latent Space
     homepage: https://www.latent.space/
     endpoints:
-      - {kind: feed, url: "https://www.latent.space/feed"}
+      - {kind: feed, url: "https://latent.space/feed"}
 
   - id: hugging-face
     name: Hugging Face Blog
@@ -109,7 +109,7 @@ sources:
     name: NVIDIA AI
     homepage: https://blogs.nvidia.com/blog/category/deep-learning/
     endpoints:
-      - {kind: feed, url: "https://blogs.nvidia.com/blog/category/deep-learning/feed/"}
+      - {kind: feed, url: "https://blogs.nvidia.com/feed/", keep: '\b(AI|agents?|models?|inference|training|Nemotron|CUDA|LLMs?)\b'}
 
   - id: accounting-podcast
     name: The Accounting Podcast
@@ -133,4 +133,5 @@ sources:
     name: a16z
     homepage: https://a16z.com/
     endpoints:
-      - {kind: feed, url: "https://a16z.com/feed/"}
+      - {kind: listing, url: "https://a16z.com/", pattern: '^/(announcement|newsletter)/[^/]+/?$'}
+      - {kind: youtube, url: "https://www.youtube.com/@a16z"}

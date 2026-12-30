@@ -2,6 +2,7 @@
 # Anything you set there replaces the value here.
 
 timezone: America/Denver
+publish_to: github-pages # public website; use `none` to keep the site on this computer
 publish_hour: 6          # scheduled runs do nothing before this hour
 
 edition_size: 5          # stories per day, at most 7

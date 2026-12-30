@@ -13,6 +13,7 @@ Models do three things: judge, write and connect. Everything with a right answer
 | Write | model | Writes a title and one sentence for each |
 | Trends | model | Connects stories from the last seven days |
 | Build | code | Adds the real links, dates and publishers, and makes the pages |
+| Publish | code | Pushes the pages and editions to the `gh-pages` branch, and nothing else |
 
 A model never supplies a link, a date or a publisher name. It returns story ids, and the program looks
 the rest up. A trend that cites an unknown id is dropped.

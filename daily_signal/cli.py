@@ -9,7 +9,7 @@ import webbrowser
 from datetime import date, datetime
 from pathlib import Path
 
-from . import site
+from . import publish, site
 from .collect import collect
 from .config import BUILD, DATA, ROOT, STEPS, load_models, load_preferences, load_sources
 from .editor import edit, load_issues
@@ -25,6 +25,14 @@ def say(text: str) -> None:
 
 def rebuild(problem: str = "") -> Path:
     return site.build(load_issues(ISSUES), load_sources(), load_preferences(), BUILD, problem)
+
+
+def put_online(prefs) -> str:
+    """Rebuild, and publish if the settings say so. Returns the address to open."""
+    if prefs.publish_to == "none":
+        return rebuild().as_uri()
+    say("Publishing")
+    return publish.publish(ISSUES, rebuild) or rebuild().as_uri()
 
 
 def new_trace(day: date) -> Path:
@@ -66,7 +74,8 @@ def run(args) -> None:
         except BlockingIOError:
             return say("Another run is in progress.")
         if target.exists() and not args.force:
-            return say(f"The {day} edition exists already: {rebuild()}\nUse --force to replace it.")
+            # Publishing again is harmless, and repairs a run that was cut off after writing.
+            return say(f"The {day} edition exists already: {put_online(prefs)}\nUse --force to replace it.")
         try:
             models = load_models(args.engine)
             batch = gather(prefs, day)
@@ -77,9 +86,9 @@ def run(args) -> None:
         if target.exists():
             target.replace(target.with_suffix(".previous.json"))
         save_json(target, issue)
-        home = rebuild()
+        address = put_online(prefs)
     show_scores(table)
-    say(f"\nReady: {home.as_uri()}")
+    say(f"\nReady: {address}")
 
 
 def replay(args) -> None:
@@ -142,6 +151,12 @@ def doctor(args) -> None:
         report(bool(ready), f"{step}: " + (" then ".join(ready) if ready else "no signed-in engine for this step"))
     for engine, (good, text) in logins.items():
         say(f"      {engine}: {text}")
+    if prefs.publish_to == "github-pages":
+        try:
+            publish.check_access()
+            report(True, f"can publish to {publish.address(publish.remote())}")
+        except publish.PublishError as error:
+            report(False, f"cannot push to GitHub from this computer: {error}")
     if args.live:
         class Ping(Record):
             word: str
@@ -158,7 +173,7 @@ def doctor(args) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="daily-signal", description="Your private daily AI engineering briefing.")
+    parser = argparse.ArgumentParser(prog="daily-signal", description="Your daily AI engineering briefing.")
     commands = parser.add_subparsers(dest="command", required=True)
 
     def add(name, function, text):
@@ -167,7 +182,7 @@ def main() -> None:
         return sub
 
     engine = {"choices": ["claude", "chatgpt"], "help": "use only this subscription, for this run"}
-    sub = add("run", run, "make today's edition and rebuild the site")
+    sub = add("run", run, "make today's edition and publish it")
     sub.add_argument("--date", type=date.fromisoformat)
     sub.add_argument("--engine", **engine)
     sub.add_argument("--force", action="store_true", help="replace an edition that exists")
@@ -178,6 +193,7 @@ def main() -> None:
     sub = add("collect", collect_only, "read the sources and list today's stories; no model is used")
     sub.add_argument("--date", type=date.fromisoformat)
     add("sources", sources, "test every source")
+    add("publish", lambda _: say(put_online(load_preferences())), "publish the saved editions again")
     add("build", lambda _: say(rebuild().as_uri()), "rebuild the site from saved editions")
     add("open", lambda _: webbrowser.open(rebuild().as_uri()), "open the site in your browser")
     sub = add("demo", demo, "build a sample site from made-up stories")

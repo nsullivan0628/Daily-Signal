@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from daily_signal import cli, config, editor, engines, site
+from daily_signal import cli, config, editor, engines, publish, site
 from daily_signal.collect import Page, collect, merge, parse_date, parse_feed
 from daily_signal.config import Endpoint, ModelChoice, Source, load_models, load_preferences, load_sources
 from daily_signal.models import (Batch, Candidate, Issue, RankAnswer, Score, SourceStatus, TrendsAnswer, WriteAnswer,
@@ -270,9 +270,11 @@ class Running(unittest.TestCase):
             root = Path(folder)
             places = dict(DATA=root / "data", ISSUES=root / "data/issues", CANDIDATES=root / "data/candidates",
                           RUNS=root / "data/runs", BUILD=root / "build")
+            prefs = load_preferences().model_copy(update={"publish_to": "none"})
             args = mock.Mock(date=DAY, engine=None, force=False, if_due=False)
             with mock.patch.multiple(cli, **places), mock.patch.object(cli, "collect", return_value=batch), \
-                    mock.patch.object(cli, "say"), mock.patch.object(cli, "edit", return_value=(issue, [])) as edit:
+                    mock.patch.object(cli, "say"), mock.patch.object(cli, "load_preferences", return_value=prefs), \
+                    mock.patch.object(cli, "edit", return_value=(issue, [])) as edit:
                 cli.run(args)
                 cli.run(args)
                 self.assertEqual(edit.call_count, 1)
@@ -282,6 +284,35 @@ class Running(unittest.TestCase):
             html = (root / "build/index.html").read_text()
             self.assertIn("both plans are out of usage", html)
             self.assertIn("Harness 2.0", html)
+
+
+class Publishing(unittest.TestCase):
+    def test_pushes_only_the_site_and_restores_missing_editions(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            online = root / "online.git"
+            publish.git("init", "--quiet", "--bare", str(online), cwd=root)
+
+            def go(computer, issue=None):
+                issues = root / computer / "data/issues"
+                if issue:
+                    cli.save_json(issues / f"{issue.date}.json", issue)
+                build = lambda: site.build(editor.load_issues(issues), load_sources(), load_preferences(), root / computer / "build")
+                publish.publish(issues, build, str(online))
+                return issues
+            go("old", FIXTURE[0])
+            (root / "old/data/run.log").write_text("private")
+            restored = go("new", FIXTURE[1])  # a new computer that has never seen the first edition
+            go("new")  # nothing changed, so nothing is pushed
+            self.assertEqual(len(list(restored.iterdir())), 2)
+            files = publish.git("ls-tree", "-r", "--name-only", "gh-pages", cwd=online).splitlines()
+            self.assertEqual(files, [".nojekyll", "archive.html", "editions/2026-01-14.json", "editions/2026-01-15.json",
+                                     "index.html", "issues/2026-01-14.html", "issues/2026-01-15.html"])
+            self.assertEqual(publish.git("rev-list", "--count", "gh-pages", cwd=online), "2")
+
+    def test_address(self):
+        for url in ("https://github.com/Someone/My-News.git", "git@github.com:Someone/My-News.git", "https://github.com/Someone/My-News"):
+            self.assertEqual(publish.address(url), "https://someone.github.io/My-News/")
 
 
 class Settings(unittest.TestCase):

@@ -49,4 +49,4 @@ launchctl bootstrap "gui/$(id -u)" "$plist"
 echo
 echo "Scheduled. If today's edition is due, it is being made now; follow it with: tail -f data/daily.log"
 echo "Bookmark this address in Chrome:"
-uv run daily-signal build
+uv run python -c "from daily_signal import cli, publish; from daily_signal.config import load_preferences; print(publish.address(publish.remote()) if load_preferences().publish_to != 'none' else cli.rebuild().as_uri())"

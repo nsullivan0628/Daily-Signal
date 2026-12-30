@@ -28,6 +28,7 @@ class Settings(BaseModel):
 
 class Preferences(Settings):
     timezone: str
+    publish_to: Literal["github-pages", "none"]
     publish_hour: int = Field(ge=0, le=23)
     edition_size: int = Field(ge=1, le=7)
     minimum_score: float = Field(ge=0, le=10)

@@ -1,0 +1,136 @@
+# The watched sources, in the order they appear in the sidebar.
+#
+# kind: feed      RSS or Atom
+#       listing   a web page whose links match `pattern`; each article is then opened
+#       youtube   a channel page or a channel feed
+#       hn        Hacker News front page, filtered to AI stories
+#       tldr      the latest TLDR AI issue, followed through to the original articles
+# keep:           optional; only titles matching this expression are considered
+# A logo is picked up from web/logos/<id>.png if there is one.
+
+sources:
+  - id: ai-engineer
+    name: AI Engineer
+    homepage: https://www.youtube.com/@aidotengineer
+    endpoints:
+      - {kind: youtube, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA"}
+
+  - id: tldr-ai
+    name: TLDR AI
+    homepage: https://tldr.tech/ai/archives
+    endpoints:
+      - {kind: tldr, url: "https://tldr.tech/ai/archives"}
+
+  - id: ai-hero
+    name: Matt Pocock · AI Hero
+    homepage: https://www.aihero.dev/
+    endpoints:
+      - {kind: listing, url: "https://www.aihero.dev/posts", pattern: '^/[a-z0-9-]+/?$', exclude: '^/(posts|newsletter|skills|map|videos|open-source|pricing|about|login)/?$'}
+      - {kind: feed, url: "https://github.com/mattpocock/skills/commits/main.atom"}
+      - {kind: youtube, url: "https://www.youtube.com/@mattpocockuk"}
+
+  - id: latent-space
+    name: Latent Space
+    homepage: https://www.latent.space/
+    endpoints:
+      - {kind: feed, url: "https://www.latent.space/feed"}
+
+  - id: hugging-face
+    name: Hugging Face Blog
+    homepage: https://huggingface.co/blog
+    endpoints:
+      - {kind: feed, url: "https://huggingface.co/blog/feed.xml"}
+
+  - id: arxiv
+    name: arXiv · cs.AI
+    homepage: https://arxiv.org/list/cs.AI/recent
+    endpoints:
+      # Hundreds of papers a day, so narrow by title before the per-source limit applies.
+      - {kind: feed, url: "https://rss.arxiv.org/rss/cs.AI", keep: '\b(agents?|agentic|cod(e|ing)|software|benchmark|eval\w*|tool|harness|context|memory|reasoning|LLMs?|language models?|verif\w+|test\w*)\b'}
+
+  - id: hacker-news
+    name: Hacker News
+    homepage: https://news.ycombinator.com/news
+    endpoints:
+      - {kind: hn, url: "https://hacker-news.firebaseio.com/v0/topstories.json"}
+
+  - id: simon-willison
+    name: Simon Willison
+    homepage: https://simonwillison.net/
+    endpoints:
+      - {kind: feed, url: "https://simonwillison.net/atom/everything/"}
+
+  - id: pragmatic-engineer
+    name: The Pragmatic Engineer
+    homepage: https://newsletter.pragmaticengineer.com/
+    endpoints:
+      - {kind: feed, url: "https://newsletter.pragmaticengineer.com/feed"}
+
+  - id: anthropic
+    name: Anthropic
+    homepage: https://www.anthropic.com/news
+    endpoints:
+      - {kind: listing, url: "https://www.anthropic.com/news", pattern: '^/news/[^/]+/?$', exclude: '^/news/(announcements|policy|features|safeguards|security|partnerships|product)/?$'}
+      - {kind: listing, url: "https://www.anthropic.com/engineering", pattern: '^/(engineering|research)/[^/]+/?$'}
+      - {kind: feed, url: "https://claude.com/resources/articles/rss.xml"}
+
+  - id: openai
+    name: OpenAI
+    homepage: https://openai.com/news/
+    endpoints:
+      - {kind: feed, url: "https://openai.com/news/rss.xml"}
+
+  - id: google-deepmind
+    name: Google DeepMind
+    homepage: https://deepmind.google/blog/
+    endpoints:
+      - {kind: feed, url: "https://deepmind.google/blog/rss.xml"}
+      - {kind: feed, url: "https://blog.google/technology/ai/rss/"}
+
+  - id: meta-ai
+    name: Meta AI
+    homepage: https://ai.meta.com/blog/
+    endpoints:
+      - {kind: listing, url: "https://ai.meta.com/blog/", pattern: '^/blog/[^/]+/?$'}
+
+  - id: microsoft-foundry
+    name: Microsoft Foundry
+    homepage: https://devblogs.microsoft.com/foundry/
+    endpoints:
+      - {kind: feed, url: "https://devblogs.microsoft.com/foundry/feed/"}
+
+  - id: aws-ai
+    name: AWS AI & ML
+    homepage: https://aws.amazon.com/blogs/machine-learning/
+    endpoints:
+      - {kind: feed, url: "https://aws.amazon.com/blogs/machine-learning/feed/"}
+
+  - id: nvidia
+    name: NVIDIA AI
+    homepage: https://blogs.nvidia.com/blog/category/deep-learning/
+    endpoints:
+      - {kind: feed, url: "https://blogs.nvidia.com/blog/category/deep-learning/feed/"}
+
+  - id: accounting-podcast
+    name: The Accounting Podcast
+    homepage: https://accounting.show/
+    endpoints:
+      - {kind: listing, url: "https://accounting.show/", pattern: '^/episodes/[^/]+/?$'}
+
+  - id: lenny
+    name: Lenny’s Newsletter
+    homepage: https://www.lennysnewsletter.com/
+    endpoints:
+      - {kind: feed, url: "https://www.lennysnewsletter.com/feed"}
+
+  - id: dwarkesh
+    name: Dwarkesh Podcast
+    homepage: https://www.dwarkesh.com/
+    endpoints:
+      - {kind: feed, url: "https://www.dwarkesh.com/feed"}
+
+  - id: a16z
+    name: a16z
+    homepage: https://a16z.com/
+    endpoints:
+      - {kind: feed, url: "https://a16z.com/feed/"}

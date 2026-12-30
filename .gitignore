@@ -1,0 +1,11 @@
+# Your briefing, your profile and every run record stay on your machine.
+/data/
+/build/
+/config/*.local.yaml
+.env
+.env.*
+
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

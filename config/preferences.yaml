@@ -1,0 +1,32 @@
+# To keep personal settings out of git, create config/preferences.local.yaml.
+# Anything you set there replaces the value here.
+
+timezone: America/Denver
+publish_hour: 6          # scheduled runs do nothing before this hour
+
+edition_size: 5          # stories per day, at most 7
+minimum_score: 5.5       # weaker stories are left out, so quiet days are short
+candidate_limit: 60      # most stories sent to the ranking step
+lookback_days: 3
+source_item_limit: 15
+
+ranking_weights:         # must add up to 1
+  relevance: 0.40
+  usefulness: 0.25
+  novelty: 0.20
+  significance: 0.15
+
+topics:
+  agents: Agents & harnesses
+  coding: AI coding & tooling
+  evals: Evals & reliability
+  research: Research & models
+  leadership: Product & leadership
+  tax: Accounting & tax tech
+
+editorial_profile: >
+  An experienced machine learning engineer who also helps lead an engineering team.
+  Interested in agent harnesses, model choice and cost, practical AI-assisted software
+  development, verification and evaluations, long-running agents, code review, testing,
+  deployment and AI product strategy. Prioritize specific, actionable engineering lessons
+  and major model or provider changes. Avoid generic AI hype and speculation.

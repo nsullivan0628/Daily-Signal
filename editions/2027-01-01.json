@@ -1,0 +1,129 @@
+{
+  "date": "2027-01-01",
+  "brief": [
+    {
+      "source": "other",
+      "publisher": "Hugging Face Forums",
+      "type": "Read",
+      "title": "Running parallel coding agents in one repo: shared state broke things, not merge conflicts",
+      "detail": "A month of the team's own logs: 132 worktrees used 82 GB and left 115 MB free, and a machine-local lock let two deployments start two seconds apart.",
+      "url": "https://discuss.huggingface.co/t/ten-coding-agents-one-repo-what-breaks-first/194935?utm_source=tldrai",
+      "meta": "Dec 30",
+      "topics": [
+        "agents",
+        "coding"
+      ]
+    },
+    {
+      "source": "arxiv",
+      "publisher": "arXiv · cs.AI",
+      "type": "Read",
+      "title": "LLM-built benchmark environments drift from reference verdicts, and eight builders act like about 1.5",
+      "detail": "Across 14 environments and 13,409 held-out answers, majority voting never beat the best single builder, and refining against some builds misled solvers while they reported success.",
+      "url": "https://arxiv.org/abs/2612.49496",
+      "meta": "Jan 1",
+      "topics": [
+        "agents",
+        "evals",
+        "research"
+      ]
+    },
+    {
+      "source": "arxiv",
+      "publisher": "arXiv · cs.AI",
+      "type": "Read",
+      "title": "HarnessTax paper measures how much the harness affects coding agent results",
+      "detail": "A new arXiv paper on how much a coding agent's results depend on its harness; the available excerpt gives no methods or findings.",
+      "url": "https://arxiv.org/abs/2612.05657",
+      "meta": "Seen Jan 1",
+      "topics": [
+        "agents",
+        "coding",
+        "evals"
+      ]
+    },
+    {
+      "source": "arxiv",
+      "publisher": "arXiv · cs.AI",
+      "type": "Read",
+      "title": "Benchmark auditor Assay fails to beat flag-everything on held-out and third-party environments",
+      "detail": "It cut expected loss from 474 to 57 on a mostly self-built corpus, but caught none of 40 labelled defects across 87 held-out inspect_evals tasks (preprint).",
+      "url": "https://arxiv.org/abs/2612.49351",
+      "meta": "Jan 1",
+      "topics": [
+        "evals",
+        "research"
+      ]
+    },
+    {
+      "source": "latent-space",
+      "publisher": "Latent Space",
+      "type": "News",
+      "title": "SpaceXSI opens Grok 5 as a request-only beta; third-party evals put it close to GPT-6.3 Astra",
+      "detail": "Grok 5 scored 29.9% on SemiAnalysis GDPx at $51 per task, against Astra's 29.3% at $118; Claude Opus 5.6 led at 33.7% for $48.",
+      "url": "https://latent.space/p/ainews-grok-5/",
+      "meta": "Dec 31",
+      "topics": [
+        "research",
+        "leadership"
+      ]
+    }
+  ],
+  "weekly_trends": [
+    {
+      "title": "Agent evaluations are testing for false passes",
+      "detail": "ZoomInfo used tool logs to catch a judge approving a false completion claim. AI21 patched graders that rewarded shortcuts, and a preprint compares generated environments with maintained benchmarks. The findings are specific to the tasks and benchmarks studied.",
+      "watch": "Track the false-pass rate on held-out tasks where tool logs confirm the requested action failed.",
+      "evidence": [
+        {
+          "label": "AI Engineer · Dec 30",
+          "url": "https://www.youtube.com/shorts/CT_DhVgO4Y4"
+        },
+        {
+          "label": "AI21 · Dec 30",
+          "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training/"
+        },
+        {
+          "label": "arXiv · cs.AI · Jan 1",
+          "url": "https://arxiv.org/abs/2612.49496"
+        }
+      ]
+    },
+    {
+      "title": "Agent runtimes are delegating privileged calls to brokers",
+      "detail": "Pact keeps the bot’s SSH key on the host and brokers Git signing and pushes. An AWS sample uses an OAuth gateway that calls Bedrock under its own IAM role. The evidence covers one Git setup and one AWS sample.",
+      "watch": "Count how many Git signing keys and AWS credentials are readable inside the agent runtime during a production run.",
+      "evidence": [
+        {
+          "label": "Alex Gherghisan · Dec 31",
+          "url": "https://www.alexghr.me/blog/coding-agent-identity/?utm_source=tldrai"
+        },
+        {
+          "label": "AWS AI & ML · Dec 31",
+          "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
+        }
+      ]
+    },
+    {
+      "title": "Inference tuning is getting workload-specific",
+      "detail": "AWS HyperPod now load-tests serving configurations against customer traffic. vLLM’s experimental session router cut mean time to first token by 5.58 seconds on AgentX with nearly flat throughput. That result came from one GPU setup with a 95% prefix-cache hit rate.",
+      "watch": "Measure the change in p95 time to first token at fixed throughput when session routing is enabled on a production agent workload.",
+      "evidence": [
+        {
+          "label": "AWS AI & ML · Dec 30",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
+        },
+        {
+          "label": "vllm.ai · Dec 30",
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling?utm_source=tldrai"
+        }
+      ]
+    }
+  ],
+  "written_by": {
+    "rank": "claude/sonnet",
+    "write": "claude/opus",
+    "trends": "chatgpt/gpt-6.2-sol"
+  },
+  "unreachable": []
+}
